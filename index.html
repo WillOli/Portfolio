@@ -7,32 +7,42 @@
     <link rel="apple-touch-icon" sizes="180x180" href="imagens/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="imagens/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="imagens/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <title>Portfolio</title>
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="description" content="Portfólio de William de Oliveira Silva, desenvolvedor Java Backend. Conhecimentos, projetos e contato.">
+    <meta name="theme-color" content="#6a3093">
+    <title>William Oliveira | Desenvolvedor Java Backend</title>
+    <script src="script.js" defer></script>
 </head>
-<body>                      
-    
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+   <noscript>
+       <nav class="noscript-nav" aria-label="Navegação sem JavaScript">
+           <a href="#Home">Início</a> · <a href="#conhecimentos">Conhecimentos</a> · <a href="#projetos">Projetos</a> · <a href="https://linkedin.com/in/william-silva-oliveira">Contato pelo LinkedIn</a>
+           <p>Ative o JavaScript para preparar mensagens e pedidos de orçamento.</p>
+       </nav>
+   </noscript>
    <div class="container">
-        <div class="hamburguer">
+        <button class="hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-lateral">
             <div class="line" id="line1"></div>
             <div class="line" id="line2"></div>
             <div class="line" id="line3"></div>
-            <span>Fechar</span>
-    </div>
+            <span aria-hidden="true">Fechar</span>
+    </button>
 
     <header id="Home">
         <div class="img wrapper">
-            <img src="imagens/Java.jpg" alt="">            
+            <img src="imagens/Java.jpg" alt="">
         </div>
         <div class="banner">
             <h1>Desenvolvedor Java Backend</h1>
             <p>William de Oliveira Silva</p>
-            <button>Saiba mais</button>
+            <a class="btn" href="#conhecimentos">Saiba mais</a>
         </div>
     </header>
 
-    <aside class="sidebar">
-        <nav>
+    <aside class="sidebar" id="menu-lateral" inert>
+        <nav aria-label="Navegação principal">
             <ul class="menu">
                 <li class="menu-item"><a href="#Home" class="menu-link">Home</a></li>
                 <li class="menu-item"><a href="#conhecimentos" class="menu-link">Conhecimento</a></li>
@@ -42,16 +52,17 @@
             </ul>
         </nav>
         <div class="social-media">
-            <a href="https://linkedin.com/in/william-silva-oliveira" target="_blank"><i class="fab fa-linkedin" ></i></a>
-            <a href="https://github.com/WillOli" target="_blank"><i class="fab fa-github-alt"></i></a>
-            <a href="https://twitter.com/williamoliveir7" target="_blank"><i class="fab fa-twitter" ></i></a>
-            <a href="https://www.instagram.com/willia4m/" target="_blank"><i class="fab fa-instagram" ></i></a>            
+            <a href="https://linkedin.com/in/william-silva-oliveira" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" ></i></a>
+            <a href="https://github.com/WillOli" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github-alt"></i></a>
+            <a href="https://twitter.com/williamoliveir7" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter" ></i></a>
+            <a href="https://www.instagram.com/willia4m/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" ></i></a>
         </div>
     </aside>
 
+    <main id="conteudo">
     <section class="sessao-conhecimentos" id="conhecimentos">
         <div class="sessao-header">
-            <h1>Conhecimentos</h1>
+            <h2>Conhecimentos</h2>
         </div>
         <div class="conhecimentos">
             <div class="conhecimento">
@@ -83,7 +94,7 @@
             </div>
             <div class="conhecimento">
                 <div class="conhecimento-header">
-                    <i class="fas fa-elephant"></i>
+                    <i class="fas fa-database"></i>
                     <h3>PostgreSQL</h3>
                 </div>
                 <div class="conhecimento-text">
@@ -127,80 +138,81 @@
                 </div>
             </div>
             <div class="conhecimento-img-wrapper">
-                <img src="imagens/conhecimentos.png" alt="imagen conhecimento">
+                <img src="imagens/conhecimentos.png" alt="Ilustração de conhecimentos em desenvolvimento" loading="lazy">
             </div>
         </div>
     </section>
 
-    
-     <div class="sessao-projetos" id="projetos">
-        <div class="sessao-header">
-            <h1>Projetos</h1>
-        </div>  
 
-   </div>
+     <section class="sessao-projetos" id="projetos">
+        <div class="sessao-header">
+            <h2>Projetos</h2>
+        </div>
+
    <div class="projetos">
     <div class="card">
         <div class="card-img-wrapper">
-           <img src="imagens/proj1.jpg" alt="Imagem do Projeto Todo list"> 
+           <img src="imagens/proj1.jpg" alt="Imagem do Projeto Todo list" loading="lazy">
         </div>
         <div class="card-info">
             <h2>ToDo list</h2>
             <h3>Javascript</h3>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsa placeat laudantium cum? Incidunt maiores repellat in asperiores voluptas reprehenderit ratione debitis repellendus omnis, sequi, nemo porro labore delectus vel accusantium!</p>
-            <button class="btn">Saiba Mais</button>
+            <p>Interface de lista de tarefas para organizar atividades e praticar JavaScript.</p>
+            <a class="btn" href="https://github.com/WillOli?tab=repositories" target="_blank" rel="noopener noreferrer">Ver repositórios</a>
         </div>
         </div>
         <div class="card">
         <div class="card-img-wrapper">
-            <img src="imagens/proj2.jpg" alt="Imagem do projeto Maratona">
+            <img src="imagens/proj2.jpg" alt="Imagem do projeto Maratona" loading="lazy">
         </div>
         <div class="card-info">
             <h2>Maratona</h2>
             <h3>HTML, CSS</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsam blanditiis atque voluptas perferendis cumque eaque laborum totam porro neque, nisi qui facere modi unde ducimus aperiam corrupti minus quia aliquam!</p>
-            <button class="btn">Saiba Mais</button>
+            <p>Projeto de interface web para praticar estruturação com HTML e estilização com CSS.</p>
+            <a class="btn" href="https://github.com/WillOli?tab=repositories" target="_blank" rel="noopener noreferrer">Ver repositórios</a>
         </div>
         </div>
         <div class="card">
         <div class="card-img-wrapper">
-            <img src="imagens/proj3.jpg" alt="Imagem do projeto Casa Bela">
+            <img src="imagens/proj3.jpg" alt="Imagem do projeto Casa Bela" loading="lazy">
         </div>
         <div class="card-info">
             <h2>Casa Bela</h2>
             <h3>HTML</h3>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Laboriosam expedita eveniet delectus alias eos, pariatur odio? Incidunt ab corrupti totam accusamus inventore, illum ut quasi, in optio quas numquam a.</p>
-            <button class="btn">Saiba Mais</button>
+            <p>Projeto de página web para praticar os fundamentos de HTML.</p>
+            <a class="btn" href="https://github.com/WillOli?tab=repositories" target="_blank" rel="noopener noreferrer">Ver repositórios</a>
         </div>
     </div>
     </div>
 
+    </section>
     <section class="sessao-contato" id="contato">
         <div class="contato-wrapper">
         <div class="contato-left"></div>
         <div class="contato-right">
-            <h1>Contato</h1>
-            <form>
+            <h2>Contato</h2>
+            <p class="form-note">Prepare sua mensagem para enviar pelo LinkedIn.</p>
+            <form id="contato-form">
                 <div class="input-group">
-                    <input type="text" class="field" id="nome">
+                    <input type="text" class="field" id="nome" name="nome" autocomplete="name" maxlength="120" required>
                     <label for="nome" class="field-label">Nome</label>
                 </div>
                 <div class="input-group">
-                    <input type="text" class="field" id="email">
-                    <label class="field-label">E-mail</label>
+                    <input type="email" class="field" id="email" name="email" autocomplete="email" maxlength="254" required>
+                    <label for="email" class="field-label">E-mail</label>
                 </div>
                 <div class="input-group">
-                    <textarea class="field" id="mensagem"></textarea>
+                    <textarea class="field" id="mensagem" name="mensagem" rows="5" maxlength="5000" required></textarea>
                     <label for="mensagem" class="field-label">Mensagem</label>
                 </div>
-                <button type="submit" class="btn btn-submit">Enviar</button>
+                <button type="submit" class="btn btn-submit">Preparar mensagem</button>
             </form>
         </div>
         </div>
     </section>
     <section class="sessao-orcamento" id="orcamento">
         <div class="orcamento-wrapper">
-            <h1>Solicite seu Orçamento</h1>
+            <h2>Solicite seu Orçamento</h2>
             <div class="orcamento-content">
                 <div class="orcamento-info">
                     <h2>Serviços Disponíveis</h2>
@@ -236,19 +248,20 @@
                     </div>
                 </div>
                 <div class="orcamento-form">
-                    <form>
+                    <p class="form-note">Valores e prazos serão definidos após a análise do projeto. Prepare o pedido para enviar pelo LinkedIn.</p>
+                    <form id="orcamento-form">
                         <div class="form-section">
                             <h3>Informações do Projeto</h3>
                             <div class="input-group">
                                 <label for="nome-projeto">Nome do Projeto</label>
-                                <input type="text" id="nome-projeto" name="nome-projeto" required>
+                                <input type="text" id="nome-projeto" name="nome-projeto" maxlength="120" required>
                             </div>
                             <div class="input-group">
                                 <label for="email-cliente">Seu E-mail</label>
-                                <input type="email" id="email-cliente" name="email-cliente" required>
+                                <input type="email" id="email-cliente" name="email-cliente" autocomplete="email" maxlength="254" required>
                             </div>
                         </div>
-                        
+
                         <div class="form-section">
                             <h3>Tipo de Serviço</h3>
                             <div class="checkbox-group">
@@ -274,7 +287,7 @@
                                 </label>
                             </div>
                         </div>
-                        
+
                         <div class="form-section">
                             <h3>Detalhes do Projeto</h3>
                             <div class="input-row">
@@ -292,13 +305,13 @@
                                     <select id="prazo" name="prazo">
                                         <option value="urgente">Até 1 semana</option>
                                         <option value="rapido">2-3 semanas</option>
-                                        <option value="normal">1-2 meses</option>
+                                        <option value="normal" selected>1-2 meses</option>
                                         <option value="flexivel">Flexível</option>
                                     </select>
                                 </div>
                             </div>
                         </div>
-                        
+
                         <div class="form-section">
                             <h3>Recursos Adicionais</h3>
                             <div class="radio-group">
@@ -313,20 +326,20 @@
                                     Preciso de design personalizado
                                 </label>
                                 <label class="radio-item">
-                                    <input type="radio" name="design" value="template">
+                                    <input type="radio" name="design" value="template" checked>
                                     <span class="radio-mark"></span>
                                     Template/modelo simples
                                 </label>
                             </div>
                         </div>
-                        
+
                         <div class="form-section">
                             <div class="input-group">
                                 <label for="descricao">Descrição do Projeto</label>
-                                <textarea id="descricao" name="descricao" rows="4" placeholder="Descreva seu projeto, funcionalidades desejadas e qualquer informação relevante..."></textarea>
+                                <textarea id="descricao" name="descricao" rows="4" maxlength="5000" required placeholder="Descreva seu projeto, funcionalidades desejadas e qualquer informação relevante..."></textarea>
                             </div>
                         </div>
-                        
+
                         <div class="form-actions">
                             <div class="preco-estimado">
                                 <span class="preco-label">Estimativa:</span>
@@ -334,7 +347,7 @@
                             </div>
                             <button type="submit" class="btn btn-orcamento">
                                 <i class="fas fa-paper-plane"></i>
-                                Solicitar Orçamento
+                                Preparar pedido
                             </button>
                         </div>
                     </form>
@@ -342,27 +355,35 @@
             </div>
         </div>
     </section>
+    </main>
+    <section class="mensagem-preparada" id="mensagem-preparada" hidden aria-labelledby="titulo-mensagem">
+        <h2 id="titulo-mensagem" tabindex="-1">Mensagem preparada</h2>
+        <p>Copie o texto e envie pelo <a href="https://linkedin.com/in/william-silva-oliveira" target="_blank" rel="noopener noreferrer">LinkedIn</a>. O site não envia mensagens automaticamente.</p>
+        <label for="texto-mensagem">Texto para envio</label>
+        <textarea id="texto-mensagem" rows="10" readonly></textarea>
+        <button class="btn" id="copiar-mensagem" type="button">Copiar mensagem</button>
+        <p id="status-copia" role="status"></p>
+    </section>
     <footer>
         <div class="footer-content">
             <p>
-                Copyright &copy; 2022, William Oliveira - Todos os direitos reservados
+                Copyright &copy; <span id="ano-atual">2026</span>, William Oliveira - Todos os direitos reservados
             </p>
             <div class="social-list">
                 <ul>
-                <li><a href="https://linkedin.com/in/william-silva-oliveira"  target="_blank"><i class="fab fa-linkedin"></i></a></li>
-                <li><a href="https://www.instagram.com/willia4m/"  target="_blank"><i class="fab fa-instagram"></i></a></li>
-                <li><a href="https://twitter.com/williamoliveir7"  target="_blank"><i class="fab fa-twitter"></i></a></li>
-                <li><a href="https://github.com/WillOli" target="_blank"><i class="fab fa-github"></i></a></li>
-                </ul>        
+                <li><a href="https://linkedin.com/in/william-silva-oliveira"  target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
+                <li><a href="https://www.instagram.com/willia4m/"  target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                <li><a href="https://twitter.com/williamoliveir7"  target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a></li>
+                <li><a href="https://github.com/WillOli" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                </ul>
 
             </div>
         </div>
     </footer>
-    <a href ="#" id="link-topo">
-        <i class="fas fa-arrow-up"></i>
+    <a href="#Home" id="link-topo" aria-label="Voltar ao topo">
+        <span aria-hidden="true">↑</span>
     </a>
    </div>
 </body>
 
-<script src="script.js"></script>
 </html>
