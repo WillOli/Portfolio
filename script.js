@@ -1,91 +1,130 @@
 "use strict";
 
-const container = document.querySelector(".container");
-const menuButton = document.querySelector(".hamburguer");
-const sidebar = document.querySelector(".sidebar");
+const root = document.documentElement;
 
-function setMenu(open, restoreFocus = false) {
-    container.classList.toggle("show-menu", open);
-    menuButton.setAttribute("aria-expanded", String(open));
-    menuButton.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
-    sidebar.inert = !open;
-    if (restoreFocus) menuButton.focus();
+/* Tema claro/escuro ------------------------------------------------------ */
+const themeButton = document.querySelector(".theme-toggle");
+const themeColor = { dark: "#0b0f14", light: "#f7f9fb" };
+
+function applyTheme(theme, persist) {
+    root.dataset.theme = theme;
+    themeButton.setAttribute("aria-label", theme === "dark" ? "Alternar para tema claro" : "Alternar para tema escuro");
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", themeColor[theme]);
+    if (persist) {
+        try { localStorage.setItem("tema", theme); } catch { /* armazenamento indisponível */ }
+    }
 }
+applyTheme(root.dataset.theme === "light" ? "light" : "dark", false);
+themeButton.addEventListener("click", () => applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true));
 
-menuButton.addEventListener("click", () => {
-    setMenu(menuButton.getAttribute("aria-expanded") !== "true");
-});
-sidebar.querySelectorAll(".menu-link").forEach(link => {
-    link.addEventListener("click", () => {
-        setMenu(false);
-        const target = document.querySelector(link.hash);
-        target.setAttribute("tabindex", "-1");
-        target.focus({ preventScroll: true });
-    });
+/* Topbar e menu mobile --------------------------------------------------- */
+const topbar = document.querySelector(".topbar");
+const nav = document.querySelector(".nav");
+const navToggle = document.querySelector(".nav-toggle");
+const navLinks = [...document.querySelectorAll(".nav-links a")];
+const mobileQuery = window.matchMedia("(max-width: 760px)");
+
+function setMenu(open) {
+    nav.classList.toggle("is-open", open);
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+}
+navToggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+navLinks.forEach(link => link.addEventListener("click", () => setMenu(false)));
+document.addEventListener("click", event => {
+    if (nav.classList.contains("is-open") && !nav.contains(event.target)) setMenu(false);
 });
 document.addEventListener("keydown", event => {
-    if (menuButton.getAttribute("aria-expanded") !== "true") return;
-    if (event.key === "Escape") setMenu(false, true);
-    if (event.key === "Tab") {
-        const focusable = [menuButton, ...sidebar.querySelectorAll("a[href]")];
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault(); last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault(); first.focus();
-        }
+    if (event.key === "Escape" && nav.classList.contains("is-open")) {
+        setMenu(false);
+        navToggle.focus();
     }
 });
-document.addEventListener("click", event => {
-    if (!sidebar.contains(event.target) && !menuButton.contains(event.target)) setMenu(false);
-});
-document.querySelector("#ano-atual").textContent = new Date().getFullYear();
+mobileQuery.addEventListener("change", () => setMenu(false));
 
-function prepareMessage(text) {
-    document.querySelector("#texto-mensagem").value = text;
-    document.querySelector("#status-copia").textContent = "";
-    const panel = document.querySelector("#mensagem-preparada");
-    panel.hidden = false;
-    document.querySelector("#titulo-mensagem").focus();
+const onScroll = () => topbar.classList.toggle("is-scrolled", window.scrollY > 8);
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+/* Destaque da seção atual ------------------------------------------------ */
+if ("IntersectionObserver" in window) {
+    const byId = new Map(navLinks.map(link => [link.hash.slice(1), link]));
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            const link = byId.get(entry.target.id);
+            if (!link || !entry.isIntersecting) return;
+            navLinks.forEach(other => other.removeAttribute("aria-current"));
+            link.setAttribute("aria-current", "true");
+        });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    byId.forEach((_, id) => {
+        const section = document.getElementById(id);
+        if (section) observer.observe(section);
+    });
 }
 
-const contactForm = document.querySelector("#contato-form");
-contactForm.addEventListener("submit", event => {
-    event.preventDefault();
-    if (!contactForm.reportValidity()) return;
-    const data = new FormData(contactForm);
-    prepareMessage(`Contato pelo portfólio\nNome: ${data.get("nome").trim()}\nE-mail: ${data.get("email").trim()}\n\n${data.get("mensagem").trim()}`);
+/* Modais dos estudos de caso -------------------------------------------- */
+let lastTrigger = null;
+
+document.querySelectorAll("[data-dialog]").forEach(button => {
+    const dialog = document.getElementById(button.dataset.dialog);
+    if (!dialog || typeof dialog.showModal !== "function") return;
+    button.setAttribute("aria-haspopup", "dialog");
+    button.addEventListener("click", () => {
+        lastTrigger = button;
+        dialog.showModal();
+        document.body.classList.add("has-dialog");
+    });
 });
 
-const quoteForm = document.querySelector("#orcamento-form");
-const serviceInput = quoteForm.querySelector('[name="servico"]');
-function validateServices() {
-    serviceInput.setCustomValidity(quoteForm.querySelector('[name="servico"]:checked') ? "" : "Selecione pelo menos um serviço.");
+document.querySelectorAll("dialog.case").forEach(dialog => {
+    dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+        if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+        document.body.classList.remove("has-dialog");
+        if (lastTrigger) lastTrigger.focus();
+    });
+});
+
+/* Copiar e-mail ---------------------------------------------------------- */
+const copyButton = document.querySelector(".copy-email");
+const copyStatus = document.querySelector("#copy-status");
+const copyLabel = copyButton.querySelector(".copy-label");
+let copyTimer;
+
+function showCopyResult(message, ok) {
+    copyStatus.textContent = message;
+    copyStatus.classList.toggle("is-error", !ok);
+    copyButton.classList.toggle("is-copied", ok);
+    copyLabel.textContent = ok ? "Copiado!" : "Copiar e-mail";
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+        copyButton.classList.remove("is-copied");
+        copyLabel.textContent = "Copiar e-mail";
+        copyStatus.textContent = "";
+    }, 3000);
 }
-quoteForm.addEventListener("change", validateServices);
-validateServices();
-quoteForm.addEventListener("submit", event => {
-    event.preventDefault();
-    validateServices();
-    if (!quoteForm.reportValidity()) return;
-    const data = new FormData(quoteForm);
-    const services = [...quoteForm.querySelectorAll('[name="servico"]:checked')].map(input => input.closest("label").textContent.trim());
-    const design = quoteForm.querySelector('[name="design"]:checked');
-    const pages = quoteForm.querySelector("#qtde-paginas");
-    const deadline = quoteForm.querySelector("#prazo");
-    prepareMessage(`Pedido de orçamento\nProjeto: ${data.get("nome-projeto").trim()}\nE-mail: ${data.get("email-cliente").trim()}\nServiços: ${services.join(", ")}\nPáginas: ${pages.selectedOptions[0].textContent}\nPrazo desejado: ${deadline.selectedOptions[0].textContent}\nDesign: ${design ? design.closest("label").textContent.trim() : "A definir"}\nValor: sob consulta\n\nDescrição:\n${data.get("descricao").trim()}`);
-});
 
-document.querySelector("#copiar-mensagem").addEventListener("click", async () => {
-    const field = document.querySelector("#texto-mensagem");
-    const status = document.querySelector("#status-copia");
+copyButton.addEventListener("click", async () => {
+    const email = copyButton.dataset.email.trim();
+    if (!email) {
+        showCopyResult("E-mail ainda não configurado. Use o LinkedIn por enquanto.", false);
+        return;
+    }
     try {
-        await navigator.clipboard.writeText(field.value);
-        status.textContent = "Mensagem copiada. Agora envie pelo LinkedIn.";
+        await navigator.clipboard.writeText(email);
+        showCopyResult(`${email} copiado para a área de transferência.`, true);
     } catch {
-        field.focus();
-        field.select();
-        status.textContent = "Copie o texto selecionado com Ctrl+C ou Command+C e envie pelo LinkedIn.";
+        const range = document.createRange();
+        range.selectNodeContents(document.querySelector("#email-texto"));
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        showCopyResult("Não foi possível copiar automaticamente. O e-mail está selecionado: use Ctrl+C ou Command+C.", false);
     }
 });
+
+/* Rodapé ----------------------------------------------------------------- */
+document.querySelector("#ano-atual").textContent = String(new Date().getFullYear());

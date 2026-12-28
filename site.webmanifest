@@ -1,20 +1,13 @@
 {
   "name": "William Oliveira | Portfólio",
   "short_name": "William Oliveira",
+  "description": "Desenvolvedor Backend Java e Infraestrutura de TI",
   "icons": [
-    {
-      "src": "imagens/android-chrome-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "imagens/android-chrome-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "assets/img/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
   ],
-  "theme_color": "#6a3093",
-  "background_color": "#ffffff",
+  "theme_color": "#0b0f14",
+  "background_color": "#0b0f14",
   "display": "standalone",
   "start_url": "./",
   "scope": "./",

@@ -1,399 +1,428 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="style.css">
-    <link rel="apple-touch-icon" sizes="180x180" href="imagens/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="imagens/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="imagens/favicon-16x16.png">
-    <link rel="manifest" href="site.webmanifest">
-    <meta name="description" content="Portfólio de William de Oliveira Silva, desenvolvedor Java Backend. Conhecimentos, projetos e contato.">
-    <meta name="theme-color" content="#6a3093">
+    <title>William Oliveira | Desenvolvedor Backend Java &amp; Infraestrutura de TI</title>
+    <meta name="description" content="William Oliveira, desenvolvedor Backend/Full-Stack Java com experiência prática em infraestrutura de TI, redes e automação. Belo Horizonte, MG.">
+    <meta name="author" content="William Oliveira">
     <link rel="canonical" href="https://portfolio-pi-ten-8qd4o82w1a.vercel.app/">
+
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
-    <meta property="og:title" content="William Oliveira | Desenvolvedor Java Backend">
-    <meta property="og:description" content="Portfólio de William de Oliveira Silva, desenvolvedor Java Backend. Conhecimentos, projetos e contato.">
+    <meta property="og:site_name" content="William Oliveira">
+    <meta property="og:title" content="William Oliveira | Desenvolvedor Backend Java &amp; Infraestrutura de TI">
+    <meta property="og:description" content="Do banco de dados ao hardware: software Java que resolve problemas operacionais reais.">
     <meta property="og:url" content="https://portfolio-pi-ten-8qd4o82w1a.vercel.app/">
-    <meta property="og:image" content="https://portfolio-pi-ten-8qd4o82w1a.vercel.app/imagens/Java.jpg">
+    <meta property="og:image" content="https://portfolio-pi-ten-8qd4o82w1a.vercel.app/assets/img/projetos/etiquetasapp.jpg">
+    <!-- [PREENCHER: imagem de compartilhamento 1200x630 em assets/img/og-cover.jpg e trocar og:image acima] -->
     <meta name="twitter:card" content="summary_large_image">
-    <title>William Oliveira | Desenvolvedor Java Backend</title>
+
+    <meta name="theme-color" content="#0b0f14">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <script>
+        (function () {
+            try {
+                var tema = localStorage.getItem("tema");
+                if (tema === "light" || tema === "dark") document.documentElement.dataset.theme = tema;
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "William Oliveira",
+        "jobTitle": "Desenvolvedor Backend Java e Infraestrutura de TI",
+        "url": "https://portfolio-pi-ten-8qd4o82w1a.vercel.app/",
+        "address": { "@type": "PostalAddress", "addressLocality": "Belo Horizonte", "addressRegion": "MG", "addressCountry": "BR" },
+        "sameAs": ["https://github.com/WillOli", "https://linkedin.com/in/william-silva-oliveira"]
+    }
+    </script>
 </head>
 <body>
+    <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></g></symbol>
+        <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></g></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.73 16H20L8.27 4z"/><path d="M4 20l6.77-6.77M20 4l-6.77 6.77"/></g></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></g></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></g></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></g></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+    </svg>
+
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-   <noscript>
-       <nav class="noscript-nav" aria-label="Navegação sem JavaScript">
-           <a href="#Home">Início</a> · <a href="#conhecimentos">Conhecimentos</a> · <a href="#projetos">Projetos</a> · <a href="https://linkedin.com/in/william-silva-oliveira">Contato pelo LinkedIn</a>
-           <p>Ative o JavaScript para preparar mensagens e pedidos de orçamento.</p>
-       </nav>
-   </noscript>
-   <div class="container">
-        <button class="hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-lateral">
-            <span class="line" id="line1"></span>
-            <span class="line" id="line2"></span>
-            <span class="line" id="line3"></span>
-            <span aria-hidden="true">Fechar</span>
-    </button>
-
-    <header id="Home">
-        <div class="img wrapper">
-            <img src="imagens/Java.jpg" alt="">
-        </div>
-        <div class="banner">
-            <h1>Desenvolvedor Java Backend</h1>
-            <p>William de Oliveira Silva</p>
-            <a class="btn" href="#conhecimentos">Saiba mais</a>
+    <header class="topbar" id="topo">
+        <div class="topbar-inner">
+            <a class="brand" href="#inicio" aria-label="William Oliveira, voltar ao início">
+                <span class="brand-mark" aria-hidden="true">WO</span>
+                <span class="brand-name">William Oliveira</span>
+            </a>
+            <nav class="nav" aria-label="Navegação principal">
+                <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu">
+                    <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+                </button>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#projetos">Projetos</a></li>
+                    <li><a href="#stack">Stack</a></li>
+                    <li><a href="#experiencia">Experiência</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+            <button class="icon-btn theme-toggle" type="button" aria-label="Alternar para tema claro">
+                <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+                <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            </button>
         </div>
     </header>
 
-    <aside class="sidebar" id="menu-lateral" inert>
-        <nav aria-label="Navegação principal">
-            <ul class="menu">
-                <li class="menu-item"><a href="#Home" class="menu-link">Home</a></li>
-                <li class="menu-item"><a href="#conhecimentos" class="menu-link">Conhecimento</a></li>
-                <li class="menu-item"><a href="#projetos" class="menu-link">Projetos</a></li>
-                <li class="menu-item"><a href="#contato" class="menu-link">Contato</a></li>
-                <li class="menu-item"><a href="#orcamento" class="menu-link">Orçamento</a></li>
-            </ul>
-        </nav>
-        <div class="social-media">
-            <a href="https://linkedin.com/in/william-silva-oliveira" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-            <a href="https://github.com/WillOli" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github-alt" aria-hidden="true"></i></a>
-            <a href="https://twitter.com/williamoliveir7" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
-            <a href="https://www.instagram.com/willia4m/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
-        </div>
-    </aside>
-
     <main id="conteudo">
-    <section class="sessao-conhecimentos" id="conhecimentos">
-        <div class="sessao-header">
-            <h2>Conhecimentos</h2>
-        </div>
-        <div class="conhecimentos">
-            <div class="conhecimento">
-                <div class="conhecimento-header">
-                    <i class="fab fa-java" aria-hidden="true"></i>
-                    <h3>Java</h3>
+        <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+            <div class="wrap">
+                <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Belo Horizonte, MG · Brasil</p>
+                <h1 id="hero-titulo">
+                    <span class="hero-name">William Oliveira</span>
+                    <span class="hero-role">Desenvolvedor Backend Java <span class="amp">&amp;</span> Infraestrutura de TI</span>
+                </h1>
+                <p class="hero-lead">
+                    Construo software que resolve dores operacionais reais, do banco de dados até a impressora térmica.
+                    Java e Spring no backend, com a vivência de quem mantém a rede, os equipamentos e o suporte funcionando.
+                </p>
+                <div class="hero-ctas">
+                    <a class="btn btn-primary" href="#projetos">Ver projetos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    <a class="btn btn-ghost" href="#contato">Contato</a>
+                    <!-- [PREENCHER: salvar o PDF do currículo em assets/cv/curriculo-william-oliveira.pdf] -->
+                    <a class="btn btn-ghost" href="assets/cv/curriculo-william-oliveira.pdf" download data-pending="PDF do currículo">
+                        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Baixar CV
+                    </a>
                 </div>
-                <div class="conhecimento-text">
-                    <p>Linguagem de programação orientada a objetos, robusta e multiplataforma. Experiência no desenvolvimento de aplicações backend com foco em performance e escalabilidade.</p>
-                </div>
+                <ul class="hero-facts" aria-label="Resumo">
+                    <li><strong>Java · Spring Boot · PostgreSQL</strong><span>Backend e APIs REST</span></li>
+                    <li><strong>Redes · Suporte · Inventário</strong><span>Infraestrutura de TI e AV</span></li>
+                    <li><strong>ADS</strong><span>Análise e Desenvolvimento de Sistemas</span></li>
+                </ul>
             </div>
-            <div class="conhecimento">
-                <div class="conhecimento-header">
-                    <i class="fas fa-leaf" aria-hidden="true"></i>
-                    <h3>Spring Boot</h3>
-                </div>
-                <div class="conhecimento-text">
-                    <p>Framework Java para desenvolvimento de aplicações web e microserviços. Conhecimento em criação de APIs REST, injeção de dependência e configuração automática.</p>
-                </div>
-            </div>
-            <div class="conhecimento">
-                <div class="conhecimento-header">
-                    <i class="fas fa-database" aria-hidden="true"></i>
-                    <h3>Banco de Dados SQL</h3>
-                </div>
-                <div class="conhecimento-text">
-                    <p>Experiência em modelagem, consultas complexas, otimização de queries e administração de bancos de dados relacionais. Conhecimento em normalização e procedures.</p>
-                </div>
-            </div>
-            <div class="conhecimento">
-                <div class="conhecimento-header">
-                    <i class="fas fa-database" aria-hidden="true"></i>
-                    <h3>PostgreSQL</h3>
-                </div>
-                <div class="conhecimento-text">
-                    <p>Sistema de gerenciamento de banco de dados relacional avançado. Experiência em configuração, otimização e desenvolvimento de aplicações com PostgreSQL.</p>
-                </div>
-            </div>
-            <div class="conhecimento">
-                <div class="conhecimento-header">
-                    <i class="fab fa-html5" aria-hidden="true"></i>
-                    <h3>HTML</h3>
-                </div>
-                <div class="conhecimento-text">
-                    <p>Linguagem de marcação para estruturação de páginas web. Conhecimento em HTML5, semântica, acessibilidade e boas práticas de desenvolvimento frontend.</p>
-                </div>
-            </div>
-            <div class="conhecimento">
-                <div class="conhecimento-header">
-                    <i class="fab fa-css3-alt" aria-hidden="true"></i>
-                    <h3>CSS</h3>
-                </div>
-                <div class="conhecimento-text">
-                    <p>Folhas de estilo em cascata para estilização de páginas web. Experiência em CSS3, Flexbox, Grid, responsividade e animações.</p>
-                </div>
-            </div>
-            <div class="conhecimento">
-                <div class="conhecimento-header">
-                    <i class="fab fa-js" aria-hidden="true"></i>
-                    <h3>JavaScript</h3>
-                </div>
-                <div class="conhecimento-text">
-                    <p>Linguagem de programação para desenvolvimento web frontend e backend. Conhecimento em ES6+, manipulação do DOM, eventos e programação assíncrona.</p>
-                </div>
-            </div>
-            <div class="conhecimento">
-                <div class="conhecimento-header">
-                    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-                    <h3>Formação Acadêmica</h3>
-                </div>
-                <div class="conhecimento-text">
-                    <p>Tecnólogo em Análise e Desenvolvimento de Sistemas - Formado em 2023. Base sólida em programação, banco de dados, engenharia de software e metodologias ágeis.</p>
-                </div>
-            </div>
-            <div class="conhecimento-img-wrapper">
-                <img src="imagens/conhecimentos.png" alt="Ilustração de conhecimentos em desenvolvimento" loading="lazy">
-            </div>
-        </div>
-    </section>
+        </section>
 
-
-     <section class="sessao-projetos" id="projetos">
-        <div class="sessao-header">
-            <h2>Projetos</h2>
-        </div>
-
-   <div class="projetos">
-    <div class="card">
-        <div class="card-img-wrapper">
-           <img src="imagens/proj1.jpg" alt="Imagem do Projeto Todo list" loading="lazy">
-        </div>
-        <div class="card-info">
-            <h3>ToDo list</h3>
-            <p class="card-stack">Javascript</p>
-            <p>Interface de lista de tarefas para organizar atividades e praticar JavaScript.</p>
-            <a class="btn" aria-label="Ver repositórios no GitHub (projeto ToDo list)" href="https://github.com/WillOli?tab=repositories" target="_blank" rel="noopener noreferrer">Ver repositórios</a>
-        </div>
-        </div>
-        <div class="card">
-        <div class="card-img-wrapper">
-            <img src="imagens/proj2.jpg" alt="Imagem do projeto Maratona" loading="lazy">
-        </div>
-        <div class="card-info">
-            <h3>Maratona</h3>
-            <p class="card-stack">HTML, CSS</p>
-            <p>Projeto de interface web para praticar estruturação com HTML e estilização com CSS.</p>
-            <a class="btn" aria-label="Ver repositórios no GitHub (projeto Maratona)" href="https://github.com/WillOli?tab=repositories" target="_blank" rel="noopener noreferrer">Ver repositórios</a>
-        </div>
-        </div>
-        <div class="card">
-        <div class="card-img-wrapper">
-            <img src="imagens/proj3.jpg" alt="Imagem do projeto Casa Bela" loading="lazy">
-        </div>
-        <div class="card-info">
-            <h3>Casa Bela</h3>
-            <p class="card-stack">HTML</p>
-            <p>Projeto de página web para praticar os fundamentos de HTML.</p>
-            <a class="btn" aria-label="Ver repositórios no GitHub (projeto Casa Bela)" href="https://github.com/WillOli?tab=repositories" target="_blank" rel="noopener noreferrer">Ver repositórios</a>
-        </div>
-    </div>
-    </div>
-
-    </section>
-    <section class="sessao-contato" id="contato">
-        <div class="contato-wrapper">
-        <div class="contato-left"></div>
-        <div class="contato-right">
-            <h2>Contato</h2>
-            <p class="form-note">Prepare sua mensagem para enviar pelo LinkedIn.</p>
-            <form id="contato-form">
-                <div class="input-group">
-                    <input type="text" class="field" id="nome" name="nome" autocomplete="name" maxlength="120" required>
-                    <label for="nome" class="field-label">Nome</label>
+        <section class="section" id="sobre" aria-labelledby="sobre-titulo">
+            <div class="wrap about">
+                <!-- [PREENCHER: foto profissional em assets/img/foto-william.jpg; trocar o bloco .avatar por <img>] -->
+                <div class="avatar" aria-hidden="true"><span>WO</span></div>
+                <div>
+                    <p class="kicker">01 · Sobre</p>
+                    <h2 id="sobre-titulo">Software e infraestrutura, no mesmo raciocínio</h2>
+                    <p>
+                        Sou graduado em Análise e Desenvolvimento de Sistemas e trabalho na interseção entre desenvolvimento
+                        e operação. No backend, uso Java, Spring Boot e PostgreSQL para criar APIs, modelar dados e
+                        automatizar processos. Na infraestrutura, cuido de redes Wi-Fi, suporte técnico, inventário de
+                        equipamentos de TI e de áudio profissional e a resolução de incidentes de ponta a ponta.
+                    </p>
+                    <p>
+                        Essa combinação muda a forma como eu construo: conheço o ambiente onde o sistema vai rodar, quem
+                        vai usá-lo e o que acontece quando a rede ou o hardware falham. Por isso os meus projetos nascem de
+                        problemas reais e são feitos para funcionar no dia a dia.
+                    </p>
                 </div>
-                <div class="input-group">
-                    <input type="email" class="field" id="email" name="email" autocomplete="email" maxlength="254" required>
-                    <label for="email" class="field-label">E-mail</label>
-                </div>
-                <div class="input-group">
-                    <textarea class="field" id="mensagem" name="mensagem" rows="5" maxlength="5000" required></textarea>
-                    <label for="mensagem" class="field-label">Mensagem</label>
-                </div>
-                <button type="submit" class="btn btn-submit">Preparar mensagem</button>
-            </form>
-        </div>
-        </div>
-    </section>
-    <section class="sessao-orcamento" id="orcamento">
-        <div class="orcamento-wrapper">
-            <h2>Solicite seu Orçamento</h2>
-            <div class="orcamento-content">
-                <div class="orcamento-info">
-                    <h3>Serviços Disponíveis</h3>
-                    <div class="servicos-lista">
-                        <div class="servico-item">
-                            <i class="fas fa-globe" aria-hidden="true"></i>
-                            <div class="servico-details">
-                                <h3>Desenvolvimento Web</h3>
-                                <p>Sites responsivos e modernos</p>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="projetos" aria-labelledby="projetos-titulo">
+            <div class="wrap">
+                <p class="kicker">02 · Projetos</p>
+                <h2 id="projetos-titulo">Estudos de caso</h2>
+                <p class="section-lead">Problema, solução e as decisões técnicas por trás de cada projeto.</p>
+
+                <div class="projects">
+                    <article class="project">
+                        <div class="project-media project-media-placeholder">
+                            <!-- [PREENCHER: print do GrupoGingaSystem em assets/img/projetos/grupoginga.jpg] -->
+                            <span class="placeholder-tag">[PREENCHER: print do sistema]</span>
+                        </div>
+                        <div class="project-body">
+                            <p class="project-type">Plataforma de gestão SaaS</p>
+                            <h3>GrupoGingaSystem</h3>
+                            <p>Gestão de alunos, turmas, unidades, financeiro com Pix e comunicação automatizada por WhatsApp para um grupo de capoeira.</p>
+                            <ul class="tags" aria-label="Tecnologias">
+                                <li>Java 21</li><li>Spring Boot</li><li>PostgreSQL</li><li>Flyway</li><li>JWT</li><li>Docker</li>
+                            </ul>
+                            <div class="project-actions">
+                                <button class="btn btn-primary btn-sm" type="button" data-dialog="dlg-ginga">Detalhes técnicos</button>
+                                <span class="badge"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Repositório privado</span>
                             </div>
                         </div>
-                        <div class="servico-item">
-                            <i class="fas fa-server" aria-hidden="true"></i>
-                            <div class="servico-details">
-                                <h3>APIs e Backend</h3>
-                                <p>Sistemas robustos com Java/Spring</p>
+                    </article>
+
+                    <article class="project">
+                        <div class="project-media">
+                            <img src="assets/img/projetos/etiquetasapp.jpg" width="1250" height="879" loading="lazy" alt="Tela da Etiqueta Livre do EtiquetasApp: editor com elementos de texto, linha e validade sobre a prévia da etiqueta">
+                        </div>
+                        <div class="project-body">
+                            <p class="project-type">Motor de impressão térmica ZPL</p>
+                            <h3>EtiquetasApp</h3>
+                            <p>Geração e impressão de etiquetas de validade, produção e controle numa Zebra ZD230. Roda localmente, abre no navegador e funciona sem internet.</p>
+                            <ul class="tags" aria-label="Tecnologias">
+                                <li>Java</li><li>Javalin</li><li>ZPL</li><li>SQLite</li><li>JUnit</li><li>JavaScript</li>
+                            </ul>
+                            <div class="project-actions">
+                                <button class="btn btn-primary btn-sm" type="button" data-dialog="dlg-etiquetas">Detalhes técnicos</button>
+                                <a class="btn btn-ghost btn-sm" href="https://github.com/WillOli/EtiquetasApp" target="_blank" rel="noopener noreferrer">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Código
+                                </a>
                             </div>
                         </div>
-                        <div class="servico-item">
-                            <i class="fas fa-database" aria-hidden="true"></i>
-                            <div class="servico-details">
-                                <h3>Banco de Dados</h3>
-                                <p>Modelagem e otimização</p>
+                    </article>
+
+                    <article class="project">
+                        <div class="project-media project-media-infra" aria-hidden="true">
+                            <ul class="infra-grid">
+                                <li>WLAN / RF</li><li>Suporte N1·N2</li><li>Inventário TI</li><li>Áudio / AV</li><li>Automação</li><li>Processos</li>
+                            </ul>
+                        </div>
+                        <div class="project-body">
+                            <p class="project-type">Atuação em produção</p>
+                            <h3>Infraestrutura, inventário técnico e automação</h3>
+                            <p>Rede, equipamentos de TI e sistemas de áudio profissional funcionando todos os dias, com processos padronizados e incidentes resolvidos de ponta a ponta.</p>
+                            <ul class="tags" aria-label="Competências">
+                                <li>Redes Wi-Fi</li><li>Suporte técnico</li><li>Gestão de ativos</li><li>Windows · macOS</li>
+                            </ul>
+                            <div class="project-actions">
+                                <button class="btn btn-primary btn-sm" type="button" data-dialog="dlg-infra">Detalhes</button>
                             </div>
                         </div>
-                        <div class="servico-item">
-                            <i class="fas fa-mobile-alt" aria-hidden="true"></i>
-                            <div class="servico-details">
-                                <h3>Aplicações Mobile</h3>
-                                <p>Apps híbridos e nativos</p>
-                            </div>
-                        </div>
+                    </article>
+                </div>
+
+                <div class="more-repos">
+                    <h3>Outros repositórios de estudo</h3>
+                    <ul>
+                        <li><a href="https://github.com/WillOli/spring-security-jwt" target="_blank" rel="noopener noreferrer"><span>spring-security-jwt</span><small>Autenticação JWT com Spring Security</small></a></li>
+                        <li><a href="https://github.com/WillOli/Padroes-de-projeto-Java" target="_blank" rel="noopener noreferrer"><span>Padroes-de-projeto-Java</span><small>Padrões de projeto em Java</small></a></li>
+                        <li><a href="https://github.com/WillOli/Testes-unitarios-com-JUnit" target="_blank" rel="noopener noreferrer"><span>Testes-unitarios-com-JUnit</span><small>Testes unitários com JUnit</small></a></li>
+                        <li><a href="https://github.com/WillOli/workshop-springboot3-jpa" target="_blank" rel="noopener noreferrer"><span>workshop-springboot3-jpa</span><small>API REST com Spring Boot 3 e JPA</small></a></li>
+                        <li><a href="https://github.com/WillOli/chess-system-java" target="_blank" rel="noopener noreferrer"><span>chess-system-java</span><small>Sistema de xadrez com orientação a objetos</small></a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="stack" aria-labelledby="stack-titulo">
+            <div class="wrap">
+                <p class="kicker">03 · Stack</p>
+                <h2 id="stack-titulo">Stack e competências</h2>
+                <div class="skills">
+                    <div class="skill-group">
+                        <h3>Backend e engenharia de software</h3>
+                        <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Javalin</li><li>APIs REST</li><li>Autenticação JWT</li><li>Flyway</li><li>Strategy · Factory</li><li>JUnit</li><li>Testes de integração</li><li>Arquitetura modular</li></ul>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Banco de dados</h3>
+                        <ul class="tags"><li>PostgreSQL</li><li>SQL</li><li>Modelagem relacional</li><li>Segregação de dados sensíveis (LGPD)</li><li>DBeaver</li></ul>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Frontend e UI/UX</h3>
+                        <ul class="tags"><li>JavaScript ES6+</li><li>HTML5</li><li>CSS3</li><li>Interfaces responsivas</li><li>Dashboards operacionais</li><li>Mobile-first</li></ul>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Automação e hardware</h3>
+                        <ul class="tags"><li>ZPL (Zebra)</li><li>Impressão térmica</li><li>Controle sequencial de impressão</li><li>Automação de rotinas</li></ul>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Infraestrutura, redes e operações</h3>
+                        <ul class="tags"><li>Suporte técnico pleno</li><li>Redes e WLAN/Wi-Fi</li><li>Gestão de ativos e inventário</li><li>Áudio profissional</li><li>Windows</li><li>macOS</li><li>Docker</li><li>Git · GitHub · gh CLI</li></ul>
+                    </div>
+                    <div class="skill-group">
+                        <h3>IA aplicada ao desenvolvimento</h3>
+                        <ul class="tags"><li>Engenharia de prompt</li><li>Claude Code</li><li>Gemini CLI</li><li>Fluxos agênticos</li><li>Automação de produtividade</li></ul>
                     </div>
                 </div>
-                <div class="orcamento-form">
-                    <p class="form-note">Valores e prazos serão definidos após a análise do projeto. Prepare o pedido para enviar pelo LinkedIn.</p>
-                    <form id="orcamento-form">
-                        <div class="form-section">
-                            <h3>Informações do Projeto</h3>
-                            <div class="input-group">
-                                <label for="nome-projeto">Nome do Projeto</label>
-                                <input type="text" id="nome-projeto" name="nome-projeto" maxlength="120" required>
-                            </div>
-                            <div class="input-group">
-                                <label for="email-cliente">Seu E-mail</label>
-                                <input type="email" id="email-cliente" name="email-cliente" autocomplete="email" maxlength="254" required>
-                            </div>
-                        </div>
+            </div>
+        </section>
 
-                        <div class="form-section">
-                            <h3>Tipo de Serviço</h3>
-                            <div class="checkbox-group">
-                                <label class="checkbox-item">
-                                    <input type="checkbox" name="servico" value="frontend">
-                                    <span class="checkmark"></span>
-                                    Frontend (HTML, CSS, JS)
-                                </label>
-                                <label class="checkbox-item">
-                                    <input type="checkbox" name="servico" value="backend">
-                                    <span class="checkmark"></span>
-                                    Backend (Java, Spring Boot)
-                                </label>
-                                <label class="checkbox-item">
-                                    <input type="checkbox" name="servico" value="database">
-                                    <span class="checkmark"></span>
-                                    Banco de Dados
-                                </label>
-                                <label class="checkbox-item">
-                                    <input type="checkbox" name="servico" value="fullstack">
-                                    <span class="checkmark"></span>
-                                    Aplicação Completa
-                                </label>
-                            </div>
-                        </div>
+        <section class="section section-alt" id="experiencia" aria-labelledby="experiencia-titulo">
+            <div class="wrap">
+                <p class="kicker">04 · Trajetória</p>
+                <h2 id="experiencia-titulo">Experiência e formação</h2>
+                <ol class="timeline">
+                    <li>
+                        <p class="timeline-date">[PREENCHER: período, ex. 2024 — atual]</p>
+                        <h3>Suporte Técnico Pleno · Infraestrutura de TI</h3>
+                        <p class="timeline-org">[PREENCHER: empresa]</p>
+                        <ul>
+                            <li>Administração de redes e otimização de WLAN/Wi-Fi, incluindo diagnóstico de RF.</li>
+                            <li>Gestão de ativos e inventário de equipamentos de TI e de sonorização profissional.</li>
+                            <li>Suporte N1/N2 e resolução de incidentes de ponta a ponta, com padronização de processos.</li>
+                            <li>Desenvolvimento de ferramentas internas de automação, como o EtiquetasApp.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <p class="timeline-date">[PREENCHER: período]</p>
+                        <h3>Desenvolvedor Backend Java · Projetos</h3>
+                        <p class="timeline-org">[PREENCHER: projetos próprios / freelance / empresa]</p>
+                        <ul>
+                            <li>GrupoGingaSystem: plataforma de gestão com Spring Boot, PostgreSQL, Flyway e JWT.</li>
+                            <li>APIs REST, modelagem de dados e testes automatizados.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <p class="timeline-date">Concluído em 2023</p>
+                        <h3>Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
+                        <p class="timeline-org">[PREENCHER: instituição]</p>
+                        <ul>
+                            <li>Programação, banco de dados, engenharia de software e metodologias ágeis.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </section>
 
-                        <div class="form-section">
-                            <h3>Detalhes do Projeto</h3>
-                            <div class="input-row">
-                                <div class="input-group">
-                                    <label for="qtde-paginas">Número de Páginas</label>
-                                    <select id="qtde-paginas" name="qtde-paginas">
-                                        <option value="1-5">1-5 páginas</option>
-                                        <option value="6-10">6-10 páginas</option>
-                                        <option value="11-20">11-20 páginas</option>
-                                        <option value="20+">Mais de 20 páginas</option>
-                                    </select>
-                                </div>
-                                <div class="input-group">
-                                    <label for="prazo">Prazo Desejado</label>
-                                    <select id="prazo" name="prazo">
-                                        <option value="urgente">Até 1 semana</option>
-                                        <option value="rapido">2-3 semanas</option>
-                                        <option value="normal" selected>1-2 meses</option>
-                                        <option value="flexivel">Flexível</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="form-section">
-                            <h3>Recursos Adicionais</h3>
-                            <div class="radio-group">
-                                <label class="radio-item">
-                                    <input type="radio" name="design" value="tenho">
-                                    <span class="radio-mark"></span>
-                                    Já tenho o design/layout
-                                </label>
-                                <label class="radio-item">
-                                    <input type="radio" name="design" value="preciso">
-                                    <span class="radio-mark"></span>
-                                    Preciso de design personalizado
-                                </label>
-                                <label class="radio-item">
-                                    <input type="radio" name="design" value="template" checked>
-                                    <span class="radio-mark"></span>
-                                    Template/modelo simples
-                                </label>
-                            </div>
-                        </div>
-
-                        <div class="form-section">
-                            <div class="input-group">
-                                <label for="descricao">Descrição do Projeto</label>
-                                <textarea id="descricao" name="descricao" rows="4" maxlength="5000" required placeholder="Descreva seu projeto, funcionalidades desejadas e qualquer informação relevante..."></textarea>
-                            </div>
-                        </div>
-
-                        <div class="form-actions">
-                            <div class="preco-estimado">
-                                <span class="preco-label">Estimativa:</span>
-                                <span id="preco-valor">Sob consulta</span>
-                            </div>
-                            <button type="submit" class="btn btn-orcamento">
-                                <i class="fas fa-paper-plane" aria-hidden="true"></i>
-                                Preparar pedido
-                            </button>
-                        </div>
-                    </form>
+        <section class="section" id="contato" aria-labelledby="contato-titulo">
+            <div class="wrap contact">
+                <div>
+                    <p class="kicker">05 · Contato</p>
+                    <h2 id="contato-titulo">Vamos conversar</h2>
+                    <p class="section-lead">Aberto a oportunidades em desenvolvimento backend, full-stack e infraestrutura. A forma mais rápida de falar comigo é por e-mail ou LinkedIn.</p>
+                </div>
+                <div class="contact-card">
+                    <!-- [PREENCHER: e-mail profissional no atributo data-email e no texto abaixo] -->
+                    <div class="email-row">
+                        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-mail"/></svg>
+                        <span class="email-text" id="email-texto">[PREENCHER: e-mail]</span>
+                        <button class="btn btn-primary btn-sm copy-email" type="button" data-email="">
+                            <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"/></svg>
+                            <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>
+                            <span class="copy-label">Copiar e-mail</span>
+                        </button>
+                    </div>
+                    <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+                    <ul class="contact-links">
+                        <li><a href="https://linkedin.com/in/william-silva-oliveira" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn <svg class="icon icon-ext" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+                        <li><a href="https://github.com/WillOli" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub <svg class="icon icon-ext" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+                    </ul>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
     </main>
-    <section class="mensagem-preparada" id="mensagem-preparada" hidden aria-labelledby="titulo-mensagem">
-        <h2 id="titulo-mensagem" tabindex="-1">Mensagem preparada</h2>
-        <p>Copie o texto e envie pelo <a href="https://linkedin.com/in/william-silva-oliveira" target="_blank" rel="noopener noreferrer">LinkedIn</a>. O site não envia mensagens automaticamente.</p>
-        <label for="texto-mensagem">Texto para envio</label>
-        <textarea id="texto-mensagem" rows="10" readonly></textarea>
-        <button class="btn" id="copiar-mensagem" type="button">Copiar mensagem</button>
-        <p id="status-copia" role="status"></p>
-    </section>
-    <footer>
-        <div class="footer-content">
-            <p>
-                Copyright &copy; <span id="ano-atual">2026</span>, William Oliveira - Todos os direitos reservados
-            </p>
-            <div class="social-list">
-                <ul>
-                <li><a href="https://linkedin.com/in/william-silva-oliveira"  target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
-                <li><a href="https://www.instagram.com/willia4m/"  target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
-                <li><a href="https://twitter.com/williamoliveir7"  target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a></li>
-                <li><a href="https://github.com/WillOli" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
-                </ul>
 
-            </div>
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <p>© <span id="ano-atual">2026</span> William Oliveira · Belo Horizonte, MG</p>
+            <ul class="social" aria-label="Redes sociais">
+                <li><a href="https://linkedin.com/in/william-silva-oliveira" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+                <li><a href="https://github.com/WillOli" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+                <li><a href="https://twitter.com/williamoliveir7" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></a></li>
+                <li><a href="https://www.instagram.com/willia4m/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+            </ul>
         </div>
     </footer>
-    <a href="#Home" id="link-topo" aria-label="Voltar ao topo">
-        <span aria-hidden="true">↑</span>
-    </a>
-   </div>
-</body>
 
+    <dialog class="case" id="dlg-ginga" aria-labelledby="dlg-ginga-titulo">
+        <div class="case-head">
+            <div>
+                <p class="project-type">Plataforma de gestão SaaS</p>
+                <h2 id="dlg-ginga-titulo">GrupoGingaSystem</h2>
+            </div>
+            <button class="icon-btn" type="button" data-close aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="case-body">
+            <h3>Problema</h3>
+            <p>A gestão de um grupo de capoeira com várias turmas e unidades dependia de planilhas: cadastro de alunos, chamada, graduações, mensalidades e avisos eram controlados à mão, inclusive a comunicação com alunos e responsáveis.</p>
+            <h3>Solução</h3>
+            <ul>
+                <li>Cadastro de alunos, turmas, unidades e graduações, com chamada e check-in.</li>
+                <li>Financeiro com cobrança via Pix e portal do aluno.</li>
+                <li>Mensagens automáticas por WhatsApp com regras de envio configuráveis.</li>
+                <li>Importação da planilha antiga com pré-visualização linha a linha: só as linhas válidas entram.</li>
+                <li>Interface moderna com navegação lateral, pensada também para o celular.</li>
+            </ul>
+            <h3>Arquitetura e stack</h3>
+            <ul class="tags"><li>Java 21</li><li>Spring Boot</li><li>Spring Security</li><li>Spring Data JPA</li><li>PostgreSQL 16</li><li>Flyway</li><li>JWT</li><li>OpenAPI / Swagger</li><li>Docker Compose</li></ul>
+            <h3>Diferenciais técnicos</h3>
+            <ul>
+                <li><strong>Banco versionado:</strong> esquema evoluído por migrations Flyway, da estrutura inicial ao financeiro, WhatsApp e portal.</li>
+                <li><strong>Dados sensíveis separados:</strong> credenciais e dados pessoais em tabelas próprias, alinhado às boas práticas da LGPD.</li>
+                <li><strong>Integrações desacopladas:</strong> Pix (Asaas) e WhatsApp (Evolution API) atrás de provedores com modo simulado, o que permite testar o ciclo completo sem movimentar dinheiro nem disparar mensagens.</li>
+                <li><strong>Proteção do número:</strong> fila de envio com uma mensagem por vez, intervalo aleatório, janela de horário, novas tentativas com espera crescente e envio só para quem aceitou receber.</li>
+                <li><strong>Testes reais:</strong> suíte de testes com PostgreSQL embutido, sem depender de banco externo.</li>
+            </ul>
+            <p class="case-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Repositório privado. Demonstração disponível sob solicitação.</p>
+        </div>
+    </dialog>
+
+    <dialog class="case" id="dlg-etiquetas" aria-labelledby="dlg-etiquetas-titulo">
+        <div class="case-head">
+            <div>
+                <p class="project-type">Motor de impressão térmica ZPL</p>
+                <h2 id="dlg-etiquetas-titulo">EtiquetasApp</h2>
+            </div>
+            <button class="icon-btn" type="button" data-close aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="case-body">
+            <h3>Problema</h3>
+            <p>Etiquetas de alimentos precisam sair com datas de fabricação, abertura e validade corretas e com um número de registro único, numa impressora térmica Zebra ZD230 (203 dpi), mesmo sem internet.</p>
+            <h3>Solução</h3>
+            <ul>
+                <li>Aplicação local que abre no navegador e funciona offline.</li>
+                <li>Cinco tipos de etiqueta: Simples, Validade, Consumo Imediato, Produção e Livre.</li>
+                <li>Editor da Etiqueta Livre com arrastar, redimensionar, desfazer, duplicar e variáveis como <code>{hoje}</code>, <code>{hoje+3}</code> e <code>{hora}</code>.</li>
+                <li>Cadastro de produtos com prazos que calculam a validade automaticamente e histórico de impressões para reimprimir.</li>
+            </ul>
+            <h3>Arquitetura e stack</h3>
+            <ul class="tags"><li>Java 17+</li><li>Javalin</li><li>ZPL</li><li>SQLite</li><li>Maven</li><li>JUnit</li><li>JavaScript sem framework</li><li>GitHub Actions</li></ul>
+            <h3>Diferenciais técnicos</h3>
+            <ul>
+                <li><strong>Strategy e Factory:</strong> uma strategy por tipo de etiqueta descreve o que imprimir, separada do motor de layout ZPL.</li>
+                <li><strong>Prévia fiel:</strong> a prévia na tela usa as mesmas posições calculadas para a impressão, e o que sairia cortado é recusado.</li>
+                <li><strong>Sequência sem colisão:</strong> o número de registro é persistido com backup e recuperação, sem nunca repetir.</li>
+                <li><strong>Snapshot do ZPL:</strong> um teste compara 1.600 combinações de etiquetas com um retrato salvo; qualquer mudança de posição ou fonte quebra o build.</li>
+                <li><strong>CI e testes da interface:</strong> GitHub Actions roda testes do backend, do frontend e gera o JAR a cada push e pull request.</li>
+            </ul>
+            <p class="case-note"><a href="https://github.com/WillOli/EtiquetasApp" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Ver repositório no GitHub</a></p>
+        </div>
+    </dialog>
+
+    <dialog class="case" id="dlg-infra" aria-labelledby="dlg-infra-titulo">
+        <div class="case-head">
+            <div>
+                <p class="project-type">Atuação em produção</p>
+                <h2 id="dlg-infra-titulo">Infraestrutura, inventário técnico e automação</h2>
+            </div>
+            <button class="icon-btn" type="button" data-close aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="case-body">
+            <h3>Contexto</h3>
+            <p>Ambientes de produção em que rede, computadores e sistemas de áudio profissional precisam estar disponíveis todos os dias.</p>
+            <h3>Atuação</h3>
+            <ul>
+                <li>Diagnóstico e otimização de redes Wi-Fi e RF para reduzir quedas e áreas sem cobertura.</li>
+                <li>Gestão de inventário técnico de TI e de equipamentos de sonorização profissional.</li>
+                <li>Suporte N1, N2 e pleno, com resolução de incidentes de ponta a ponta.</li>
+                <li>Automação de rotinas e criação de ferramentas internas quando o processo pede software.</li>
+            </ul>
+            <h3>Diferenciais</h3>
+            <ul>
+                <li><strong>Autonomia operacional:</strong> do diagnóstico à solução, sem depender de terceiros para cada incidente.</li>
+                <li><strong>Processos padronizados:</strong> procedimentos documentados para que a operação não dependa de memória.</li>
+                <li><strong>Visão de desenvolvedor:</strong> problemas recorrentes viram automação, como no EtiquetasApp.</li>
+            </ul>
+        </div>
+    </dialog>
+</body>
 </html>
