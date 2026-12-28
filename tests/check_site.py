@@ -64,5 +64,17 @@ class SiteTests(unittest.TestCase):
         for id_ in re.findall(r'querySelector\("#([\w-]+)"\)', (ROOT / 'script.js').read_text()):
             self.assertIn(id_, ids)
 
+    def test_button_content_and_icons(self):
+        html = (ROOT / 'index.html').read_text()
+        for body in re.findall(r'<button[^>]*>(.*?)</button>', html, re.S):
+            self.assertNotRegex(body, r'<(div|p|h[1-6]|ul|section)\b', 'Conteúdo de bloco dentro de <button>')
+        for tag, attrs in self.doc.elements:
+            if tag == 'i' and 'fa' in attrs.get('class', ''):
+                self.assertEqual(attrs.get('aria-hidden'), 'true', attrs['class'])
+    def test_no_blocking_css_import_and_light_images(self):
+        self.assertNotIn('@import', (ROOT / 'style.css').read_text())
+        for img in (ROOT / 'imagens').glob('*.*'):
+            self.assertLess(img.stat().st_size, 400_000, f'{img.name} grande demais')
+
 if __name__ == '__main__':
     unittest.main()
