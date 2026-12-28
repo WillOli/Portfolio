@@ -41,3 +41,20 @@ Projeto estático, sem backend, gerenciador de dependências ou processo de buil
 - A API de cópia possui alternativa manual; o sucesso da cópia não foi testado para evitar alterar a área de transferência do usuário.
 - Font Awesome ainda depende de CDN. Não há suporte offline completo ou service worker.
 - Commit e envio ao repositório remoto foram solicitados pelo autor após a revisão. A publicação depende da configuração de deploy do repositório e não foi verificada nesta análise.
+
+# Revisão do commit 878707f — 28 de dezembro de 2026
+
+| Problema encontrado no commit | Correção |
+| --- | --- |
+| `<div>` dentro de `<button class="hamburguer">` (HTML inválido) | Linhas do ícone convertidas em `<span>` com `display:block` |
+| Font Awesome carregado por `@import` no CSS, encadeando requisições e bloqueando a renderização | `<link>` no `<head>` com `preconnect`; `@import` removido |
+| Imagens de até 6000 px e 4,3 MB exibidas em cards de 220 px (~11 MB no total) | Redimensionadas para o uso real (~1,2 MB no total); `bg.jpg`, sem uso, removido |
+| Sidebar fechada permanecia visível para o layout fora da tela | `visibility:hidden` quando fechada, com transição preservada |
+| Títulos dos cards em `h2` dentro de seção `h2`, e a stack como `h3` | Título em `h3`, stack em parágrafo `.card-stack`; "Serviços Disponíveis" em `h3` |
+| Três links com o mesmo texto "Ver repositórios" | `aria-label` com o nome de cada projeto |
+| Ícones decorativos lidos por leitores de tela | `aria-hidden="true"` em todos os ícones |
+| Contorno de foco aparecendo na seção após navegar pelo menu | Sem contorno em elementos `tabindex="-1"` focados por script |
+| Sem canonical/Open Graph para compartilhamento | `canonical`, `og:*` e `twitter:card` com a URL da Vercel |
+| `text.txt` sem uso e arquivos de IDE/macOS fora do `.gitignore` | `text.txt` removido; `.gitignore` criado |
+
+Novos testes: conteúdo de bloco dentro de botões, ícones com `aria-hidden`, ausência de `@import` e limite de 400 KB por imagem.
